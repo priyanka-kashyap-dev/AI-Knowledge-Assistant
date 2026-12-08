@@ -43,6 +43,9 @@ export const env = {
   get geminiModel() {
     return process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
   },
+  get geminiFallbackModel() {
+    return process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash-lite';
+  },
   get geminiThinkingLevel() {
     return process.env.GEMINI_THINKING_LEVEL || 'LOW';
   },
