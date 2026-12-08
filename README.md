@@ -39,24 +39,18 @@ Required variables in `.env` (never commit `.env`):
 python3.12 -m venv .venv
 .venv/bin/pip install "laya[serve]"
 
-# 2. Backend
-cd backend && npm install
-
-# 3. Frontend
-cd ../frontend && npm install
+# 2. Backend & Frontend dependencies
+npm run install:all
 ```
 
-### Run Commands (3 Terminals)
+### Run Commands
 
 ```bash
 # Terminal 1 — Laya System 1 server
 LAYA_HOST=127.0.0.1 LAYA_PORT=8000 LAYA_MODELS=english LAYA_PRELOAD=true .venv/bin/laya-serve
 
-# Terminal 2 — Express backend
-cd backend && npm run dev
-
-# Terminal 3 — Angular frontend (with /api proxy to backend)
-cd frontend && npm start
+# Terminal 2 — Start BOTH Backend + Angular Frontend together from repo root
+npm run dev
 ```
 
 ### Seed Demo Organizations & Run Tests
