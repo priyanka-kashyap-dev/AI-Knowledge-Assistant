@@ -11,9 +11,17 @@ function getClient() {
     throw new AppError('GEMINI_API_KEY is not configured.', 500, 'GEMINI_NOT_CONFIGURED');
   }
   if (!clientInstance) {
-    clientInstance = new GoogleGenAI({ apiKey: env.geminiApiKey });
+    clientInstance = new GoogleGenAI({
+      apiKey: env.geminiApiKey,
+      httpOptions: { timeout: 25000 },
+    });
   }
   return clientInstance;
+}
+
+function isDailyQuotaExhausted(err) {
+  const msg = String(err?.message || '');
+  return msg.includes('PerDay') || msg.includes('per day limit exceeded');
 }
 
 function isRateLimitError(err) {
@@ -29,15 +37,21 @@ function isRateLimitError(err) {
 }
 
 function isTransientError(err) {
+  if (isDailyQuotaExhausted(err)) {
+    return false;
+  }
   const status = err?.status || err?.statusCode || err?.code;
   const msg = String(err?.message || '').toLowerCase();
   return (
     isRateLimitError(err) ||
     status === 503 ||
     status === 500 ||
+    err?.name === 'AbortError' ||
     msg.includes('503') ||
     msg.includes('unavailable') ||
-    msg.includes('high demand')
+    msg.includes('high demand') ||
+    msg.includes('timeout') ||
+    msg.includes('aborted')
   );
 }
 
