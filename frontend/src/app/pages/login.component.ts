@@ -32,10 +32,11 @@ import { ApiService } from '../services/api.service';
       <p class="muted" style="margin-top: 16px;">
         New organization? <a routerLink="/register">Create an account</a>
       </p>
-      <p class="muted" style="margin-top: 8px; font-size: 0.82rem;">
-        Demo guides: <a routerLink="/workflow">Meeting Workflow</a> &bull;
-        <a routerLink="/dev-script">Developer Script</a>
-      </p>
+      <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #e2e8f0; text-align: center;">
+        <a routerLink="/workflow" style="font-weight: 600; font-size: 0.88rem;">
+          View System Flowchart &rarr;
+        </a>
+      </div>
     </div>
   `,
 })

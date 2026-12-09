@@ -17,8 +17,7 @@ import { ApiService, DashboardResponse, DocumentItem } from '../services/api.ser
           <span class="muted">{{ dashboard()?.organization?.email }}</span>
         </div>
         <div class="row">
-          <a routerLink="/workflow" class="muted" style="font-weight: 600;">Workflow</a>
-          <a routerLink="/dev-script" class="muted" style="font-weight: 600;">Dev Script</a>
+          <a routerLink="/workflow" class="muted" style="font-weight: 600;">Flowchart</a>
           <button class="secondary" (click)="logout()">Log Out</button>
         </div>
       </div>
