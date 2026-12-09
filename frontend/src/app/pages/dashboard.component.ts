@@ -1,12 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ApiService, DashboardResponse, DocumentItem } from '../services/api.service';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   template: `
     <div class="page-container">
       <div class="space-between" style="margin-bottom: 20px;">
@@ -16,7 +16,11 @@ import { ApiService, DashboardResponse, DocumentItem } from '../services/api.ser
           </h1>
           <span class="muted">{{ dashboard()?.organization?.email }}</span>
         </div>
-        <button class="secondary" (click)="logout()">Log Out</button>
+        <div class="row">
+          <a routerLink="/workflow" class="muted" style="font-weight: 600;">Workflow</a>
+          <a routerLink="/dev-script" class="muted" style="font-weight: 600;">Dev Script</a>
+          <button class="secondary" (click)="logout()">Log Out</button>
+        </div>
       </div>
 
       @if (error()) {
