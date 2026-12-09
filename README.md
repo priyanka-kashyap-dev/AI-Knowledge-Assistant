@@ -53,6 +53,8 @@ LAYA_HOST=127.0.0.1 LAYA_PORT=8000 LAYA_MODELS=english LAYA_PRELOAD=true .venv/b
 npm run dev
 ```
 
+> **Note:** The first `laya-serve` run downloads the English model weights from Hugging Face and requires internet access (subsequent runs load from local cache).
+
 ### Seed Demo Organizations & Run Tests
 
 ```bash
@@ -96,7 +98,7 @@ flowchart TD
 ```
 
 ### Major Components & Data Flow
-- **Frontend (`frontend/`)**: Angular standalone SPA (`LoginComponent`, `RegisterComponent`, `DashboardComponent`, `AssistantComponent`) plus `demo.html` demonstrating external `<iframe>` embedding.
+- **Frontend (`frontend/`)**: Angular standalone SPA (`LoginComponent`, `RegisterComponent`, `DashboardComponent`, `AssistantComponent`) plus `frontend/public/demo.html` (served at `http://localhost:4200/demo.html`) demonstrating external `<iframe>` embedding.
 - **Backend API (`backend/src/`)**: Express REST API with JWT admin middleware (`requireAuth`), Multer in-memory upload handling, `express-rate-limit` on `POST /api/ask`, and structured error handling (`errorHandler`).
 - **Database (`MongoDB Atlas`)**:
   - `Organization`: credentials, 32-byte `assistantToken`, and `usage` counters (`questionsAsked`, `answered`, `unableToAnswer`, `humanReview`).
@@ -109,7 +111,7 @@ flowchart TD
 ## 3. Knowledge Base & Retrieval
 
 - **PDF Extraction**: `pdfjs-dist` (`pdfService.js`) validates the `%PDF-` header, enforces the **20-page limit**, and extracts text page-by-page.
-- **Limits Enforced**: Max **10 PDFs per organization**, **20 pages per PDF**, and **10 MB per PDF** with explicit user-facing errors.
+- **Limits Enforced**: Max **10 PDFs per organization**, **20 pages per PDF**, and **10 MB per PDF** with explicit user-facing errors. Replacing an existing document is done by deleting the old document and uploading the replacement within the 10-document limit.
 - **Chunking**: `chunkService.js` splits each page into **~200-word chunks** with **30-word overlap** so every chunk fits well inside Laya English's **512-token context window**. Each chunk retains `fileName` and `pageNumber`.
 - **Indexing & Retrieval**: Chunks are embedded with `gemini-embedding-001` (`outputDimensionality: 768`, with exponential-backoff retry on HTTP 429 and 503). On query, `retrievalService.js` executes `Chunk.find({ orgId })` **before** computing cosine similarity in Node (`utils/math.js`), ensuring zero cross-tenant leakage.
 - **References**: Returned `sources` are deduplicated `{ file, page }` pairs (e.g., `Northstar_Scholarship_Rules.pdf — Page 1`).
