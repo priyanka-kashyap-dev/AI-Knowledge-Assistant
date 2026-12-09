@@ -232,7 +232,7 @@ interface ScenarioExample {
 
       <!-- Interactive Scenario Walkthrough -->
       <div class="card">
-        <h2>3. Live Decision Outcomes (Click Any Case to Explain in Meetings)</h2>
+        <h2>3. Live Decision Outcomes </h2>
         <div class="row" style="margin-bottom: 14px;">
           @for (sc of scenarios; track sc.id) {
             <button
