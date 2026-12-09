@@ -30,7 +30,6 @@ import { ApiService, DashboardResponse, DocumentItem } from '../services/api.ser
       }
 
       @if (dashboard(); as dash) {
-        <!-- Usage Summary -->
         <div class="card">
           <h2>Usage Overview</h2>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
@@ -53,7 +52,6 @@ import { ApiService, DashboardResponse, DocumentItem } from '../services/api.ser
           </div>
         </div>
 
-        <!-- Assistant URL & Embed Code -->
         <div class="card">
           <div class="space-between" style="margin-bottom: 10px;">
             <h2 style="margin-bottom: 0;">Public Assistant & Embed</h2>
@@ -82,7 +80,6 @@ import { ApiService, DashboardResponse, DocumentItem } from '../services/api.ser
           </button>
         </div>
 
-        <!-- Knowledge Base Documents -->
         <div class="card">
           <div class="space-between" style="margin-bottom: 12px;">
             <div>

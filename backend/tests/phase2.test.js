@@ -38,7 +38,6 @@ test('combineConditionDecisions handles eligible, not_eligible, needs_more_info,
   const eligible = combineConditionDecisions([numericPass, boolPass], 0.6);
   assert.equal(eligible.status, 'eligible');
 
-  // Even if probabilistic decision said true, deterministic numeric fail must yield not_eligible
   const numericFail = {
     ...numericPass,
     condition: {
@@ -51,7 +50,6 @@ test('combineConditionDecisions handles eligible, not_eligible, needs_more_info,
   assert.equal(notEligible.conditions[0].method, 'deterministic_numeric');
   assert.equal(notEligible.conditions[0].outcome, 'failed');
 
-  // Missing user info yields needs_more_info
   const missingInfo = {
     condition: { id: 'c3', statement: 'Full-time enrollment', userProvidedInfo: false },
     decision: { conditionMet: false, probability: 0.5, policySupportScore: 1.5, confidence: 0.8 },
@@ -60,7 +58,6 @@ test('combineConditionDecisions handles eligible, not_eligible, needs_more_info,
   const needsMore = combineConditionDecisions([numericPass, missingInfo], 0.6);
   assert.equal(needsMore.status, 'needs_more_info');
 
-  // Low confidence yields human_review
   const lowConf = {
     ...boolPass,
     decision: { conditionMet: true, probability: 0.55, policySupportScore: 1.0, confidence: 0.35 },
@@ -155,19 +152,16 @@ test('runAskPipeline blocks bad tokens, short-circuits not_in_knowledge_base, fa
   const findOrgByToken = async (t) => (t === 'valid-tok' ? { _id: 'orgA', name: 'Org A' } : null);
   const recordUsage = async () => {};
 
-  // 1. Bad token -> 401
   await assert.rejects(
     () => runAskPipeline({ token: 'bad-tok', question: 'Hi' }, { findOrgByToken }),
     (err) => err.statusCode === 401 && err.code === 'INVALID_TOKEN'
   );
 
-  // 2. Empty question -> 400
   await assert.rejects(
     () => runAskPipeline({ token: 'valid-tok', question: '   ' }, { findOrgByToken }),
     (err) => err.statusCode === 400 && err.code === 'EMPTY_QUESTION'
   );
 
-  // 3. Not in knowledge base -> must NOT call Gemini answer generator
   let generateCalled = false;
   class NotFoundProvider extends DecisionProvider {
     get name() {
@@ -198,7 +192,6 @@ test('runAskPipeline blocks bad tokens, short-circuits not_in_knowledge_base, fa
   assert.equal(generateCalled, false);
   assert.deepEqual(notFoundRes.sources, []);
 
-  // 4. Decision model failure -> must return human_review and never let LLM decide
   class BrokenProvider extends DecisionProvider {
     get name() {
       return 'mock-laya';
@@ -224,7 +217,6 @@ test('runAskPipeline blocks bad tokens, short-circuits not_in_knowledge_base, fa
   assert.equal(brokenRes.status, 'human_review');
   assert.equal(generateCalled, false);
 
-  // 5. Full multi_condition pipeline with parallel evaluateCondition calls
   class MultiConditionProvider extends DecisionProvider {
     get name() {
       return 'mock-laya';

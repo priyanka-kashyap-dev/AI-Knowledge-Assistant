@@ -1,16 +1,9 @@
-/**
- * Pure-JS multi-page PDF generator with automatic line wrapping at ~75 chars.
- * Useful for automated tests and generating realistic seed policy PDFs.
- *
- * @param {Array<{title?: string, body: string}>} pages
- * @returns {Buffer}
- */
 export function buildPdfBuffer(pages) {
   const objects = [];
   const pageObjNums = [];
 
   objects.push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj');
-  objects.push(''); // placeholder for Pages (2 0 obj)
+  objects.push('');
   objects.push('3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj');
 
   let nextObj = 4;

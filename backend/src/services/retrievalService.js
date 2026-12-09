@@ -4,19 +4,11 @@ import { AppError } from '../utils/errors.js';
 import { cosineSimilarity } from '../utils/math.js';
 import { embedQuery, embedTexts } from './geminiService.js';
 
-/**
- * Retrieve the top-K most relevant chunks strictly filtered by orgId before ranking.
- *
- * @param {string|import('mongoose').Types.ObjectId} orgId
- * @param {string} question
- * @param {number} topK
- */
 export async function retrieveRelevantChunks(orgId, question, topK = LIMITS.TOP_K_CHUNKS) {
   if (!orgId) {
     throw new AppError('Organization context is required for retrieval.', 400, 'MISSING_ORG_ID');
   }
 
-  // Strictly scope database query by orgId BEFORE similarity ranking
   const orgChunks = await Chunk.find({ orgId })
     .select('_id documentId fileName pageNumber chunkIndex text embedding')
     .lean();
@@ -41,10 +33,6 @@ export async function retrieveRelevantChunks(orgId, question, topK = LIMITS.TOP_
   return scored.slice(0, topK);
 }
 
-/**
- * Select the single best ~200-word chunk per query/condition, strictly scoped by orgId.
- * Uses a single batch embedding call for all condition queries.
- */
 export async function matchBestChunksForQueries(orgId, queries) {
   if (!orgId) {
     throw new AppError('Organization context is required for retrieval.', 400, 'MISSING_ORG_ID');

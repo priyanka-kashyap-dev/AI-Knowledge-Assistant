@@ -11,18 +11,12 @@ import { extractPdfPages } from '../src/services/pdfService.js';
 import { AppError } from '../src/utils/errors.js';
 import { cosineSimilarity } from '../src/utils/math.js';
 
-/**
- * Build a valid minimal PDF buffer in pure JS for deterministic unit tests.
- */
 function buildTestPdf(pageTexts) {
   const objects = [];
   const pageObjNums = [];
 
-  // 1: Catalog, 2: Pages
   objects.push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj');
-  objects.push(''); // placeholder for Pages object (index 1 -> obj 2)
-
-  // 3: Font
+  objects.push('');
   objects.push('3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj');
 
   let nextObj = 4;
@@ -117,7 +111,6 @@ test('auth middleware and error handler block missing auth, assistant tokens, an
   const app = createApp();
   assert.equal(typeof app, 'function');
 
-  // Missing Authorization header -> 401 UNAUTHORIZED
   let capturedErr = null;
   await requireAuth({ headers: {} }, {}, (err) => {
     capturedErr = err;
@@ -126,7 +119,6 @@ test('auth middleware and error handler block missing auth, assistant tokens, an
   assert.equal(capturedErr.statusCode, 401);
   assert.equal(capturedErr.code, 'UNAUTHORIZED');
 
-  // Passing a 32-byte assistant token instead of a JWT -> 401 INVALID_JWT
   const assistantToken = crypto.randomBytes(32).toString('hex');
   capturedErr = null;
   await requireAuth({ headers: { authorization: `Bearer ${assistantToken}` } }, {}, (err) => {
@@ -135,7 +127,6 @@ test('auth middleware and error handler block missing auth, assistant tokens, an
   assert.ok(capturedErr instanceof AppError);
   assert.equal(capturedErr.statusCode, 401);
 
-  // Error handler formats AppError cleanly
   let statusCode = null;
   let body = null;
   const mockRes = {

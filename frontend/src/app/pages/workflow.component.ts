@@ -20,7 +20,6 @@ interface ScenarioExample {
   imports: [CommonModule, RouterLink],
   template: `
     <div class="page-container">
-      <!-- Top Header -->
       <div class="card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff; border: none;">
         <div class="space-between">
           <div>
@@ -38,7 +37,6 @@ interface ScenarioExample {
         </div>
       </div>
 
-      <!-- Color Legend -->
       <div class="card" style="padding: 14px 20px;">
         <div class="row" style="gap: 16px; font-size: 0.84rem; font-weight: 600;">
           <span>Legend:</span>
@@ -50,7 +48,6 @@ interface ScenarioExample {
         </div>
       </div>
 
-      <!-- Flowchart 1: PDF Ingestion -->
       <div class="card">
         <h2>1. Knowledge Base Upload &amp; Indexing Flowchart</h2>
         <div style="overflow-x: auto;">
@@ -61,7 +58,6 @@ interface ScenarioExample {
               </marker>
             </defs>
 
-            <!-- Box 1 -->
             <rect x="10" y="35" width="165" height="90" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
             <text x="92" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b4b">1. Admin Dashboard</text>
             <text x="92" y="82" text-anchor="middle" font-size="11" fill="#334155">JWT Login + bcrypt</text>
@@ -70,7 +66,6 @@ interface ScenarioExample {
 
             <line x1="175" y1="80" x2="205" y2="80" stroke="#475569" stroke-width="2" marker-end="url(#arrow1)" />
 
-            <!-- Box 2 -->
             <rect x="210" y="35" width="170" height="90" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
             <text x="295" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">2. Validate Limits</text>
             <text x="295" y="82" text-anchor="middle" font-size="11" fill="#334155">Valid %PDF- header</text>
@@ -79,7 +74,6 @@ interface ScenarioExample {
 
             <line x1="380" y1="80" x2="410" y2="80" stroke="#475569" stroke-width="2" marker-end="url(#arrow1)" />
 
-            <!-- Box 3 -->
             <rect x="415" y="35" width="175" height="90" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
             <text x="502" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">3. Extract &amp; Chunk</text>
             <text x="502" y="82" text-anchor="middle" font-size="11" fill="#334155">pdfjs-dist per page</text>
@@ -88,7 +82,6 @@ interface ScenarioExample {
 
             <line x1="590" y1="80" x2="620" y2="80" stroke="#475569" stroke-width="2" marker-end="url(#arrow1)" />
 
-            <!-- Box 4 -->
             <rect x="625" y="35" width="165" height="90" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
             <text x="707" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">4. Embed Vectors</text>
             <text x="707" y="82" text-anchor="middle" font-size="11" fill="#334155">gemini-embedding-001</text>
@@ -97,14 +90,12 @@ interface ScenarioExample {
 
             <line x1="790" y1="80" x2="820" y2="80" stroke="#475569" stroke-width="2" marker-end="url(#arrow1)" />
 
-            <!-- Box 5 -->
             <rect x="825" y="35" width="145" height="90" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
             <text x="897" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b4b">5. Save in MongoDB</text>
             <text x="897" y="82" text-anchor="middle" font-size="11" fill="#334155">Tagged with orgId</text>
             <text x="897" y="99" text-anchor="middle" font-size="11" fill="#334155">fileName + pageNumber</text>
             <text x="897" y="114" text-anchor="middle" font-size="10" fill="#4f46e5">32-byte Assistant URL</text>
 
-            <!-- Bottom caption -->
             <text x="490" y="158" text-anchor="middle" font-size="11" fill="#64748b">
               Replacing a document = Delete old document (removes its chunks) &rarr; Upload new PDF. PDFs are never stored on disk or served publicly.
             </text>
@@ -112,7 +103,6 @@ interface ScenarioExample {
         </div>
       </div>
 
-      <!-- Flowchart 2: 9-Step /api/ask Decision Flowchart -->
       <div class="card">
         <h2>2. Visitor Question &amp; Decision Pipeline Flowchart (<code>POST /api/ask</code>)</h2>
         <div style="overflow-x: auto;">
@@ -126,14 +116,12 @@ interface ScenarioExample {
               </marker>
             </defs>
 
-            <!-- Step 1: Visitor Input -->
             <rect x="330" y="15" width="320" height="58" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
             <text x="490" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b4b">Visitor Chat / demo.html Iframe</text>
             <text x="490" y="59" text-anchor="middle" font-size="11" fill="#334155">POST /api/ask &#123; token, question &#125; (Rate limited 30/min)</text>
 
             <line x1="490" y1="73" x2="490" y2="98" stroke="#475569" stroke-width="2" marker-end="url(#arrow2)" />
 
-            <!-- Step 2: Token & Retrieval -->
             <rect x="295" y="103" width="390" height="68" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
             <text x="490" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Steps 1–2: Validate Token &amp; Tenant-Scoped Retrieval</text>
             <text x="490" y="144" text-anchor="middle" font-size="11" fill="#334155">1) Server lookup assistantToken &rarr; orgId (Bad token &rarr; 401)</text>
@@ -141,19 +129,16 @@ interface ScenarioExample {
 
             <line x1="490" y1="171" x2="490" y2="196" stroke="#475569" stroke-width="2" marker-end="url(#arrow2)" />
 
-            <!-- Step 3: Laya Choice -->
             <rect x="315" y="201" width="350" height="60" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
             <text x="490" y="224" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">Step 3: Laya System 1 (choice)</text>
             <text x="490" y="244" text-anchor="middle" font-size="11" fill="#334155">Classify: direct | policy | procedural | multi_condition | comparison</text>
 
             <line x1="490" y1="261" x2="490" y2="286" stroke="#475569" stroke-width="2" marker-end="url(#arrow2)" />
 
-            <!-- Step 4: Decision Diamond - Contains Answer? -->
             <polygon points="490,291 650,341 490,391 330,341" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
             <text x="490" y="336" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Step 4: Laya (noul)</text>
             <text x="490" y="353" text-anchor="middle" font-size="11" fill="#334155">Chunks contain answer?</text>
 
-            <!-- Left Branch: NO -> not_in_knowledge_base -->
             <line x1="330" y1="341" x2="235" y2="341" stroke="#dc2626" stroke-width="2" marker-end="url(#arrowRed)" />
             <text x="285" y="332" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">NO</text>
             <rect x="20" y="306" width="210" height="70" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
@@ -161,7 +146,6 @@ interface ScenarioExample {
             <text x="125" y="350" text-anchor="middle" font-size="11" fill="#7f1d1d">Stop immediately.</text>
             <text x="125" y="365" text-anchor="middle" font-size="10" fill="#7f1d1d">Gemini is NOT called (no hallucination)</text>
 
-            <!-- Right Branch from Laya failure / low confidence -> human_review -->
             <line x1="665" y1="231" x2="755" y2="231" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowRed)" />
             <text x="710" y="222" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">Laya error</text>
             <rect x="760" y="198" width="205" height="68" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
@@ -169,7 +153,6 @@ interface ScenarioExample {
             <text x="862" y="241" text-anchor="middle" font-size="10" fill="#7f1d1d">If Laya fails or conf &lt; 0.6,</text>
             <text x="862" y="255" text-anchor="middle" font-size="10" fill="#7f1d1d">never let Gemini decide!</text>
 
-            <!-- Down Branch: YES -> Multi-condition diamond -->
             <line x1="490" y1="391" x2="490" y2="418" stroke="#475569" stroke-width="2" marker-end="url(#arrow2)" />
             <text x="510" y="409" font-size="11" font-weight="700" fill="#16a34a">YES</text>
 
@@ -177,7 +160,6 @@ interface ScenarioExample {
             <text x="490" y="462" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Is multi_condition?</text>
             <text x="490" y="478" text-anchor="middle" font-size="10" fill="#475569">(from Step 3 choice)</text>
 
-            <!-- Right Branch: NO (direct/policy/procedural) -->
             <line x1="635" y1="465" x2="715" y2="465" stroke="#475569" stroke-width="2" marker-end="url(#arrow2)" />
             <text x="675" y="456" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">NO</text>
             <rect x="720" y="432" width="225" height="66" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
@@ -186,11 +168,9 @@ interface ScenarioExample {
             <text x="832" y="486" text-anchor="middle" font-size="10" fill="#334155">conf &lt; 0.6 &rarr; human_review</text>
             <polyline points="945,465 965,465 965,672 678,672" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow2)" />
 
-            <!-- Down/Left Branch: YES (multi_condition) -> Step 5 -> Step 6 -> Step 7 -->
             <polyline points="345,465 150,465 150,535" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow2)" />
             <text x="250" y="456" text-anchor="middle" font-size="11" font-weight="700" fill="#4f46e5">YES (multi_condition)</text>
 
-            <!-- Step 5: Gemini Decompose -->
             <rect x="25" y="540" width="250" height="68" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
             <text x="150" y="562" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Step 5: Gemini Decompose</text>
             <text x="150" y="580" text-anchor="middle" font-size="10" fill="#334155">gemini-4-hydrogen (low thinking)</text>
@@ -198,7 +178,6 @@ interface ScenarioExample {
 
             <line x1="275" y1="574" x2="310" y2="574" stroke="#475569" stroke-width="2" marker-end="url(#arrow2)" />
 
-            <!-- Step 6: Laya Parallel -->
             <rect x="315" y="540" width="265" height="68" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
             <text x="447" y="562" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Step 6: Laya Parallel (Promise.all)</text>
             <text x="447" y="580" text-anchor="middle" font-size="10" fill="#334155">1 ~200-word chunk per condition</text>
@@ -206,7 +185,6 @@ interface ScenarioExample {
 
             <line x1="580" y1="574" x2="615" y2="574" stroke="#475569" stroke-width="2" marker-end="url(#arrow2)" />
 
-            <!-- Step 7: Plain JS Combiner -->
             <rect x="620" y="540" width="285" height="68" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
             <text x="762" y="562" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Step 7: Plain JS Combiner</text>
             <text x="762" y="580" text-anchor="middle" font-size="10" fill="#334155">Numeric checks in code (GPA &gt;= 3.5)</text>
@@ -214,7 +192,6 @@ interface ScenarioExample {
 
             <polyline points="762,608 762,624 490,624 490,633" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow2)" />
 
-            <!-- Step 8: Gemini Answer -->
             <rect x="310" y="638" width="360" height="68" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
             <text x="490" y="659" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Step 8: Gemini Grounded Answer</text>
             <text x="490" y="676" text-anchor="middle" font-size="10" fill="#334155">Uses ONLY &lt;knowledge_base_data&gt; + JS decision</text>
@@ -222,7 +199,6 @@ interface ScenarioExample {
 
             <line x1="490" y1="706" x2="490" y2="722" stroke="#475569" stroke-width="2" marker-end="url(#arrow2)" />
 
-            <!-- Step 9: Return Response -->
             <rect x="245" y="727" width="490" height="52" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
             <text x="490" y="749" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b4b">Step 9: Return JSON &amp; Update Usage Stats</text>
             <text x="490" y="766" text-anchor="middle" font-size="11" fill="#334155">&#123; answer, sources: [&#123; file, page &#125;], decisions: [...], status &#125;</text>
@@ -230,7 +206,6 @@ interface ScenarioExample {
         </div>
       </div>
 
-      <!-- Interactive Scenario Walkthrough -->
       <div class="card">
         <h2>3. Live Decision Outcomes </h2>
         <div class="row" style="margin-bottom: 14px;">

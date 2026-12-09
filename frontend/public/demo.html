@@ -105,7 +105,6 @@
         document.getElementById('assistantFrame').src = url;
       }
 
-      // Allow preloading via ?token=... query param on demo.html
       const params = new URLSearchParams(window.location.search);
       const qToken = params.get('token');
       if (qToken) {

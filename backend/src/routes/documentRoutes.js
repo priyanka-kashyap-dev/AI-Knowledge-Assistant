@@ -13,7 +13,6 @@ import { AppError } from '../utils/errors.js';
 
 const router = express.Router();
 
-// Store uploads strictly in memory; PDFs are never persisted to disk or served publicly.
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
@@ -151,7 +150,6 @@ router.delete('/:id', requireAuth, async (req, res, next) => {
   }
 });
 
-// Phase 1 admin-only retrieval verification endpoint (strictly scoped by JWT orgId)
 router.post('/search', requireAuth, async (req, res, next) => {
   try {
     const query = String(req.body?.query || '').trim();

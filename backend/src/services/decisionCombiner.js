@@ -1,9 +1,5 @@
 import { env } from '../config/env.js';
 
-/**
- * Evaluate a numeric comparison deterministically in plain JavaScript.
- * Never delegate numeric comparisons to an LLM or probabilistic model.
- */
 export function evaluateNumericComparison(userValue, operator, threshold) {
   if (typeof userValue !== 'number' || typeof threshold !== 'number') {
     return null;
@@ -32,14 +28,6 @@ export function evaluateNumericComparison(userValue, operator, threshold) {
   }
 }
 
-/**
- * Combine per-condition System 1 decisions and deterministic numeric checks
- * into a final structured status:
- *   'eligible' | 'not_eligible' | 'needs_more_info' | 'human_review'
- *
- * @param {Array<object>} conditionEvaluations
- * @param {number} confidenceThreshold
- */
 export function combineConditionDecisions(
   conditionEvaluations,
   confidenceThreshold = env.layaConfidenceThreshold
@@ -72,7 +60,6 @@ export function combineConditionDecisions(
       };
     }
 
-    // Deterministic numeric comparison takes precedence over probabilistic boolean
     const numeric = condition.numericCheck;
     if (
       numeric &&

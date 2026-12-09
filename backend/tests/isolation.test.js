@@ -85,7 +85,6 @@ test('Tenant isolation: /api/ask uses only the token owner orgId and never leaks
 
   const retrieveByOrg = async (orgId) => (orgId === 'orgA' ? orgAChunks : orgBChunks);
 
-  // Org A asks about Org B's telehealth copay -> MUST return not_in_knowledge_base
   const crossAskA = await runAskPipeline(
     { token: 'tok_org_a', question: 'What is the telehealth copay?' },
     {
@@ -101,7 +100,6 @@ test('Tenant isolation: /api/ask uses only the token owner orgId and never leaks
   assert.equal(crossAskA.status, 'not_in_knowledge_base');
   assert.deepEqual(crossAskA.sources, []);
 
-  // Org B asks the exact same question -> MUST answer from Org B's PDF
   const ownAskB = await runAskPipeline(
     { token: 'tok_org_b', question: 'What is the telehealth copay?' },
     {
@@ -135,7 +133,6 @@ test('Tenant isolation: DELETE /api/documents/:id scopes deletion by JWT orgId',
   });
   Document.findOneAndDelete = async (filter) => {
     capturedDeleteFilter = filter;
-    // Simulate Org B's document not matching orgId = orgA_id
     return null;
   };
   Chunk.deleteMany = async () => {
@@ -143,7 +140,6 @@ test('Tenant isolation: DELETE /api/documents/:id scopes deletion by JWT orgId',
   };
 
   try {
-    // Extract the DELETE /:id handler layer from documentRoutes
     const deleteLayer = documentRoutes.stack.find(
       (layer) => layer.route?.path === '/:id' && layer.route.methods.delete
     );

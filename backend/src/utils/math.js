@@ -1,7 +1,3 @@
-/**
- * Compute cosine similarity between two numeric embedding vectors.
- * Returns 0 if vectors are empty, mismatched, or have zero magnitude.
- */
 export function cosineSimilarity(a, b) {
   if (!Array.isArray(a) || !Array.isArray(b) || a.length === 0 || a.length !== b.length) {
     return 0;

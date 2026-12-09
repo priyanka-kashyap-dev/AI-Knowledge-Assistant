@@ -4,18 +4,12 @@ import { DecisionProvider } from './DecisionProvider.js';
 
 const LAYA_TIMEOUT_MS = 15000;
 
-/**
- * Trim text safely to a word budget so Laya English's 512-token context window is never exceeded.
- */
 function trimToWordBudget(text, maxWords = 230) {
   const words = String(text || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
   if (words.length <= maxWords) return words.join(' ');
   return words.slice(0, maxWords).join(' ');
 }
 
-/**
- * Self-hosted Laya System 1 provider calling POST /v1/systemone via fetch.
- */
 export class LayaProvider extends DecisionProvider {
   constructor({ baseUrl = env.layaBaseUrl, fetchImpl = fetch, timeoutMs = LAYA_TIMEOUT_MS } = {}) {
     super();
@@ -140,8 +134,6 @@ export class LayaProvider extends DecisionProvider {
       ? String(condition.userValue)
       : 'Not provided by applicant';
 
-    // Run Boolean satisfaction check and Score policy-support check in parallel,
-    // keeping each Laya call focused and well below the 512-token limit.
     const [metData, scoreData] = await Promise.all([
       this.callSystemOne(
         {

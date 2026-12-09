@@ -2,12 +2,6 @@ import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { LIMITS } from '../config/env.js';
 import { AppError } from '../utils/errors.js';
 
-/**
- * Validate PDF buffer, enforce max page limit, and extract text page-by-page using pdfjs-dist.
- *
- * @param {Buffer} buffer
- * @returns {Promise<{pageCount: number, pages: Array<{pageNumber: number, text: string}>}>}
- */
 export async function extractPdfPages(buffer) {
   if (!Buffer.isBuffer(buffer) || buffer.length < 5) {
     throw new AppError('Invalid or empty PDF file.', 400, 'INVALID_PDF');

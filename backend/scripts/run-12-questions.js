@@ -4,7 +4,6 @@ import { connectDB } from '../src/config/db.js';
 import { Organization } from '../src/models/Organization.js';
 
 const QUESTIONS = [
-  // Northstar University (Q1 - Q7)
   {
     id: 1,
     orgEmail: 'admin@northstar.edu',
@@ -54,7 +53,6 @@ const QUESTIONS = [
     question: 'I have a 3.8 GPA and no sports scholarship. Am I eligible for the Northstar Merit Scholarship?',
     expected: 'status=needs_more_info (enrollment year missing) or human_review',
   },
-  // Crestview Health Clinic (Q8 - Q12)
   {
     id: 8,
     orgEmail: 'admin@crestview.org',
@@ -137,7 +135,6 @@ async function main() {
       console.log(
         `Q${q.id} [${q.category}] -> status=${body.status} | type=${qTypeStep?.label} | sources=${JSON.stringify(body.sources)}`
       );
-      // Small pause to be gentle on Gemini free-tier RPM
       await new Promise((r) => setTimeout(r, 1200));
     }
     console.log('\n--- JSON_RESULTS_START ---');

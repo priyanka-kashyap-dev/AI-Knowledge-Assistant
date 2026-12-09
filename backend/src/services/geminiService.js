@@ -59,9 +59,6 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-/**
- * Execute a Gemini API operation with exponential backoff retries on 429 / 503 transient errors.
- */
 export async function withGeminiRetry(fn, maxRetries = 4, baseDelayMs = 1500) {
   let lastError;
   for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
@@ -91,9 +88,6 @@ export async function withGeminiRetry(fn, maxRetries = 4, baseDelayMs = 1500) {
   throw new AppError(message, rateLimited ? 429 : 502, 'LLM_ERROR');
 }
 
-/**
- * Generate embeddings for an array of strings using Gemini's configured embedding model.
- */
 export async function embedTexts(texts, taskType = 'RETRIEVAL_DOCUMENT') {
   if (!Array.isArray(texts) || texts.length === 0) {
     return [];
@@ -136,9 +130,6 @@ export async function embedTexts(texts, taskType = 'RETRIEVAL_DOCUMENT') {
   return vectors;
 }
 
-/**
- * Generate a single query embedding vector for semantic retrieval.
- */
 export async function embedQuery(queryText) {
   const [vector] = await embedTexts([queryText], 'RETRIEVAL_QUERY');
   return vector;
@@ -153,9 +144,6 @@ function formatChunksAsDataBlock(chunks) {
     .join('\n\n');
 }
 
-/**
- * Strictly validate Gemini's decomposed conditions JSON output.
- */
 export function validateDecomposedConditions(parsed) {
   if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.conditions)) {
     throw new AppError('Question decomposition failed schema validation.', 502, 'LLM_SCHEMA_ERROR');
@@ -198,10 +186,6 @@ export function validateDecomposedConditions(parsed) {
   });
 }
 
-/**
- * Call client.models.generateContent using primary GEMINI_MODEL first,
- * falling back to GEMINI_FALLBACK_MODEL if primary hits quota/429 or transient 503.
- */
 async function generateContentWithFallback(buildParams) {
   const client = getClient();
   const primary = env.geminiModel;
@@ -222,10 +206,6 @@ async function generateContentWithFallback(buildParams) {
   }
 }
 
-/**
- * Step 5: Decompose a multi-condition question into independent atomic conditions.
- * Returns schema-validated JSON; never decides final eligibility.
- */
 export async function decomposeConditions(question, chunks) {
   const dataBlock = formatChunksAsDataBlock(chunks);
 
@@ -304,10 +284,6 @@ export async function decomposeConditions(question, chunks) {
   return validateDecomposedConditions(parsed);
 }
 
-/**
- * Step 8: Generate a grounded natural-language answer using ONLY retrieved chunks
- * and the deterministic combined decision result.
- */
 export async function generateGroundedAnswer({ question, questionType, chunks, combinedResult }) {
   const dataBlock = formatChunksAsDataBlock(chunks);
 

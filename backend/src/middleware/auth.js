@@ -3,9 +3,6 @@ import { env } from '../config/env.js';
 import { Organization } from '../models/Organization.js';
 import { AppError } from '../utils/errors.js';
 
-/**
- * Verify admin JWT and attach orgId strictly from the verified token payload.
- */
 export async function requireAuth(req, _res, next) {
   try {
     const authHeader = req.headers.authorization || '';

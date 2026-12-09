@@ -6,9 +6,6 @@ import { combineConditionDecisions } from './decisionCombiner.js';
 import { decomposeConditions, generateGroundedAnswer } from './geminiService.js';
 import { matchBestChunksForQueries, retrieveRelevantChunks } from './retrievalService.js';
 
-/**
- * Deduplicate source references preserving order of relevance.
- */
 export function deduplicateSources(chunks) {
   const seen = new Set();
   const sources = [];
@@ -23,9 +20,6 @@ export function deduplicateSources(chunks) {
   return sources;
 }
 
-/**
- * Merge initial retrieved chunks and per-condition matched chunks without duplicates.
- */
 function mergeUniqueChunks(initialChunks, extraChunks) {
   const seen = new Set();
   const merged = [];
@@ -48,10 +42,6 @@ async function defaultRecordUsage(orgId, outcomeField) {
   await Organization.updateOne({ _id: orgId }, { $inc: inc });
 }
 
-/**
- * Execute the full 9-step /api/ask question & decision pipeline.
- * Supports dependency injection for deterministic automated testing.
- */
 export async function runAskPipeline(
   { token, question },
   deps = {}
@@ -83,14 +73,12 @@ export async function runAskPipeline(
       ? deps.confidenceThreshold
       : env.layaConfidenceThreshold;
 
-  // 1. Validate assistant token server-side and derive orgId
   const org = await findOrgByToken(cleanToken);
   if (!org?._id) {
     throw new AppError('Invalid or expired assistant token.', 401, 'INVALID_TOKEN');
   }
   const orgId = org._id;
 
-  // 2. Retrieve top chunks strictly filtered by orgId BEFORE similarity ranking
   const topChunks = await retrieveChunks(orgId, cleanQuestion, LIMITS.TOP_K_CHUNKS);
   const decisions = [];
 
@@ -111,7 +99,6 @@ export async function runAskPipeline(
     };
   }
 
-  // 3. System 1 Choice: classify question type
   let questionTypeResult;
   try {
     questionTypeResult = await decisionProvider.classifyQuestionType(cleanQuestion);
@@ -143,7 +130,6 @@ export async function runAskPipeline(
     probabilities: questionTypeResult.probabilities,
   });
 
-  // 4. System 1 Boolean (noul): check top chunks (1 chunk per call to stay inside 512 tokens)
   const chunksToCheck = topChunks.slice(0, 3);
   let checkResults;
   try {
@@ -203,7 +189,6 @@ export async function runAskPipeline(
   let combinedResult = null;
   let usedChunks = topChunks;
 
-  // 5-7. Multi-condition path: Gemini decompose -> parallel System 1 evaluations -> JS combiner
   if (questionTypeResult.type === 'multi_condition') {
     const conditions = await decomposeFn(cleanQuestion, topChunks);
     decisions.push({
@@ -278,7 +263,6 @@ export async function runAskPipeline(
     });
   }
 
-  // 8. Gemini writes grounded natural-language answer using ONLY chunks + combinedResult
   const answer = await generateAnswerFn({
     question: cleanQuestion,
     questionType: questionTypeResult.type,
@@ -290,7 +274,6 @@ export async function runAskPipeline(
   const usageOutcome = finalStatus === 'human_review' ? 'humanReview' : 'answered';
   await recordUsage(orgId, usageOutcome);
 
-  // 9. Return structured response with sources & decision trace
   return {
     answer,
     sources: deduplicateSources(usedChunks),

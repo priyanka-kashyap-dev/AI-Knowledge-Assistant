@@ -17,7 +17,6 @@ const askRateLimiter = rateLimit({
   },
 });
 
-// Public endpoint to verify assistant token & show org name on chat page (no private data exposed)
 router.get('/assistant/:token', async (req, res, next) => {
   try {
     const token = String(req.params.token || '').trim();

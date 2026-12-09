@@ -1,15 +1,5 @@
 import { LIMITS } from '../config/env.js';
 
-/**
- * Split extracted per-page text into overlapping word-bounded chunks.
- * Kept around ~200 words so chunks fit comfortably inside Laya's 512-token window.
- *
- * @param {Array<{pageNumber: number, text: string}>} pages
- * @param {string} fileName
- * @param {number} targetWords
- * @param {number} overlapWords
- * @returns {Array<{fileName: string, pageNumber: number, chunkIndex: number, text: string, wordCount: number}>}
- */
 export function chunkPages(
   pages,
   fileName,

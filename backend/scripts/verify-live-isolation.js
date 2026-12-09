@@ -27,7 +27,6 @@ async function main() {
 
     assert.ok(loginA.token && loginB.token, 'Both seeded orgs must log in');
 
-    // 1. Retrieval isolation
     const searchA = await fetch(`${base}/api/documents/search`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${loginA.token}`, 'Content-Type': 'application/json' },
@@ -39,7 +38,6 @@ async function main() {
     }
     console.log('1) Retrieval isolation PASS: Org A search only returned Northstar docs.');
 
-    // 2. Ask isolation: Org A asks about Org B's telehealth copay
     const askCross = await fetch(`${base}/api/ask`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -52,7 +50,6 @@ async function main() {
     assert.equal(askCross.status, 'not_in_knowledge_base');
     console.log('2) /api/ask isolation PASS: Org A returned not_in_knowledge_base for Org B query.');
 
-    // 3. Delete isolation: Org A tries to delete Org B's document ID
     const docsB = await Document.find({ orgId: loginB.organization.id }).lean();
     assert.ok(docsB.length > 0);
     const delRes = await fetch(`${base}/api/documents/${docsB[0]._id}`, {
@@ -64,7 +61,6 @@ async function main() {
     assert.ok(stillExists, 'Org B document must remain untouched');
     console.log('3) Delete isolation PASS: Org A got 404 deleting Org B doc; Org B doc intact.');
 
-    // 4. Assistant token cannot access admin dashboard
     const adminAttempt = await fetch(`${base}/api/org/dashboard`, {
       headers: { Authorization: `Bearer ${loginA.organization.assistantToken}` },
     });

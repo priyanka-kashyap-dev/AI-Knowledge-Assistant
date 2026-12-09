@@ -2,9 +2,6 @@ import multer from 'multer';
 import { LIMITS } from '../config/env.js';
 import { AppError } from '../utils/errors.js';
 
-/**
- * Global Express error-handling middleware returning structured JSON errors.
- */
 export function errorHandler(err, _req, res, _next) {
   if (err instanceof multer.MulterError) {
     if (err.code === 'LIMIT_FILE_SIZE') {

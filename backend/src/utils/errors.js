@@ -1,6 +1,3 @@
-/**
- * Application-level error with HTTP status code and machine-readable code.
- */
 export class AppError extends Error {
   constructor(message, statusCode = 500, code = 'INTERNAL_ERROR', details = undefined) {
     super(message);
